@@ -8,7 +8,7 @@
 
 ---
 
-## 🚀 Инструкция по запуску (локально)
+##  Инструкция по запуску (локально)
 
 Для запуска проекта вам потребуется установленный Node.js (рекомендуется версия 22.x LTS).
 
@@ -26,7 +26,7 @@
 
 ---
 
-## 🏗 Архитектура проекта (MVC)
+##  Архитектура проекта (MVC)
 
 Проект спроектирован с разделением ответственности (паттерн MVC). Все глобальные переменные минимизированы, логика вынесена в соответствующие слои.
 
@@ -56,7 +56,7 @@
 
 ---
 
-## 🧠 Теоретическая часть (вопросы к защите)
+##  Теоретическая часть (вопросы к защите)
 
 ### CSR, SSR и SSG в моём проекте
 * **CSR (Client-Side Rendering):** Почти все страницы проекта используют клиентский рендеринг. Изначально браузер получает пустой каркас HTML, загружает JS-бандл, после чего React-компоненты делают `fetch`-запросы к API и отрисовывают данные. Это выбрано, потому что интерфейс интерактивный (работают фильтры, формы добавляют данные без перезагрузки).
@@ -69,7 +69,7 @@
 
 ---
 
-## ☁️ Деплой на Vercel
+##  Деплой на Vercel
 
 Проект успешно развёрнут на платформе Vercel:
 🔗 **Ссылка на живой сайт:** <ВАША_ССЫЛКА_НА_VERCEL>
@@ -81,37 +81,42 @@
 
 ---
 
-## 📸 Скриншоты работы API (Лог запросов)
+##  Логи работы API (проверка всех 6 сценариев)
 
-*Чтобы подтвердить работу всех 6 сценариев API, локально были выполнены следующие запросы через `curl`:*
+Была произведена проверка всех эндпоинтов локально с помощью `curl.exe`. Ниже приведены реальные запросы и ответы сервера:
 
+**1. Получение списка категорий (`GET`)**
 ```bash
-# 1. Получение категорий
-curl http://localhost:3000/api/categories
-# Ответ: 200 OK [{"id":1,"name":"Еда","type":"expense"}, ...]
+curl.exe http://localhost:3000/api/categories
+# Ответ (200 OK):
+[{"id":1,"name":"Еда","type":"expense"},{"id":2,"name":"Зарплата","type":"income"},{"id":3,"name":"Транспорт","type":"expense"}]
+2. Создание новой операции (POST)
 
-# 2. Создание операции
-curl -X POST http://localhost:3000/api/transactions \
-  -H "Content-Type: application/json" \
-  -d '{"amount":500,"category_id":1,"date":"2026-02-10","comment":"Обед"}'
-# Ответ: 201 Created {"id":1,"amount":500,...}
+bash
+curl.exe -X POST http://localhost:3000/api/transactions -H "Content-Type: application/json" -d '{\"amount\":500,\"category_id\":1,\"date\":\"2026-02-10\",\"comment\":\"Обед\"}'
+# Ответ (201 Created):
+{"id":2,"amount":500,"category_id":1,"date":"2026-02-10","comment":"Обед","category_name":"Еда","category_type":"expense"}
+3. Получение операций с SQL-фильтром (GET с query-параметрами)
 
-# 3. Получение операций с фильтром (SQL WHERE)
-curl "http://localhost:3000/api/transactions?type=expense"
-# Ответ: 200 OK [{"id":1,"amount":500,...}]
+bash
+curl.exe "http://localhost:3000/api/transactions?type=expense"
+# Ответ (200 OK):
+[{"id":1,"amount":6764,"category_id":3,"date":"2026-11-29","comment":"ээээ","category_name":"Транспорт","category_type":"expense"},{"id":2,"amount":500,"category_id":1,"date":"2026-02-10","comment":"Обед","category_name":"Еда","category_type":"expense"}]
+4. Обновление операции (PUT)
 
-# 4. Обновление операции
-curl -X PUT http://localhost:3000/api/transactions/1 \
-  -H "Content-Type: application/json" \
-  -d '{"amount":600,"category_id":1,"date":"2026-02-10","comment":"Обед+кофе"}'
-# Ответ: 200 OK {"id":1,"amount":600,...}
+bash
+curl.exe -X PUT http://localhost:3000/api/transactions/1 -H "Content-Type: application/json" -d '{\"amount\":600,\"category_id\":1,\"date\":\"2026-02-10\",\"comment\":\"Обед+кофе\"}'
+# Ответ (200 OK):
+{"id":1,"amount":600,"category_id":1,"date":"2026-02-10","comment":"Обед+кофе","category_name":"Еда","category_type":"expense"}
+5. Удаление операции (DELETE)
 
-# 5. Удаление операции
-curl -X DELETE http://localhost:3000/api/transactions/1
-# Ответ: 200 OK {"ok":true}
+bash
+curl.exe -X DELETE http://localhost:3000/api/transactions/1
+# Ответ (200 OK):
+{"ok":true}
+6. Обработка ошибки при удалении несуществующей операции (DELETE)
 
-# 6. Обработка ошибки (несуществующий ID)
-curl -X DELETE http://localhost:3000/api/transactions/999
-# Ответ: 404 Not Found {"error":"Операция не найдена"}
-```
-```
+bash
+curl.exe -X DELETE http://localhost:3000/api/transactions/999
+# Ответ (404 Not Found):
+{"error":"Операция не найдена"}
