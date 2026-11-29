@@ -1,0 +1,5 @@
+.next/
+db/*.sqlite
+db/*.sqlite-shm
+db/*.sqlite-wal
+node_modules/
