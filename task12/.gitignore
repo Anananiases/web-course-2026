@@ -1,5 +1,7 @@
+node_modules/
 .next/
 db/*.sqlite
 db/*.sqlite-shm
 db/*.sqlite-wal
-node_modules/
+.env.local
+.DS_Store
