@@ -1,4 +1,3 @@
-// lib/categoriesRepo.js
 import { getDb } from './db';
 
 export function listCategories() {

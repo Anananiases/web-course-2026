@@ -1,4 +1,3 @@
-// lib/transactionsRepo.js
 import { getDb } from './db';
 
 export function listTransactions(filters = {}) {
