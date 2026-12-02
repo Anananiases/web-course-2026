@@ -1,0 +1,89 @@
+<main class="game">
+  <h1>Быки и коровы</h1>
+
+  <p class="rules">
+    Компьютер загадал 4 цифры без повторов. Угадай их:
+    бык — цифра на своём месте, корова — цифра есть, но не на месте.
+  </p>
+
+  <section class="controls">
+    <button type="button" class="btn btn-primary" (click)="onNewGame()">
+      Новая игра
+    </button>
+
+    <button
+      type="button"
+      class="btn"
+      *ngIf="state.status === 'playing'"
+      (click)="onSurrender()"
+    >
+      Сдаться
+    </button>
+  </section>
+
+  <section class="attempt" *ngIf="state.status === 'playing'; else locked">
+    <label class="attempt-label" for="guess-input">
+      Твоя попытка (4 цифры):
+    </label>
+
+    <div class="attempt-row">
+      <input
+        id="guess-input"
+        class="attempt-input"
+        type="text"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="например, 1234"
+        [(ngModel)]="guessInput"
+        (keyup.enter)="onSubmit()"
+      />
+
+      <button type="button" class="btn btn-primary" (click)="onSubmit()">
+        Проверить
+      </button>
+    </div>
+
+    <p class="error" *ngIf="state.errorMessage">
+      {{ state.errorMessage }}
+    </p>
+  </section>
+
+  <ng-template #locked>
+    <section class="attempt attempt-locked">
+      <p>Поле ввода заблокировано. Начните новую игру.</p>
+    </section>
+  </ng-template>
+
+  <section class="stats" *ngIf="state.status !== 'idle'">
+    <p>Попыток: <strong>{{ state.attempts }}</strong></p>
+  </section>
+
+  <section class="history" *ngIf="state.history.length > 0">
+    <h2>История попыток</h2>
+
+    <ul class="history-list">
+      <li class="history-item" *ngFor="let item of state.history">
+        <span class="history-guess">{{ item.guess }}</span>
+        <span class="history-result">
+          {{ item.bulls }} бык., {{ item.cows }} кор.
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="finish" *ngIf="state.status === 'won'">
+    <p class="finish-main">
+      Игра окончена. Загаданное число: <strong>{{ state.secret }}</strong>
+    </p>
+    <p class="finish-sub">
+      Попыток сделано: <strong>{{ state.attempts }}</strong>
+    </p>
+  </section>
+
+  <p
+    class="empty"
+    *ngIf="state.status === 'playing' && state.history.length === 0"
+  >
+    Пока нет ни одной попытки. Сделай первый ход.
+  </p>
+</main>
