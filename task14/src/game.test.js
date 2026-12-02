@@ -17,7 +17,7 @@ describe("generateSecret", () => {
   });
 
   test("при фиксированном random детерминированно генерирует 0123", () => {
-    const sequence = [0.1, 0.2, 0.3, 0.4];
+    const sequence = [0.0, 0.1, 0.2, 0.3];
     let i = 0;
     const fakeRandom = () => sequence[i++];
     const secret = generateSecret(fakeRandom);
@@ -46,6 +46,10 @@ describe("isValidGuess", () => {
   test("отклоняет не строку", () => {
     expect(isValidGuess(null)).toBe(false);
     expect(isValidGuess(1234)).toBe(false);
+  });
+
+  test("отклоняет пустую строку", () => {
+    expect(isValidGuess("")).toBe(false);
   });
 });
 
