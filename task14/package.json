@@ -1,0 +1,12 @@
+{
+  "name": "task14",
+  "version": "1.0.0",
+  "description": "Lab 14 — testing the Bulls and Cows game logic with Jest",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
