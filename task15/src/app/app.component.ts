@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { GameService } from './services/game.service';
+import { GameState } from './models/game.model';
 
 @Component({
   selector: 'app-root',
@@ -9,5 +11,27 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'task15';
+  guessInput = '';
+
+  constructor(public game: GameService) {}
+
+  get state(): GameState {
+    return this.game.getState();
+  }
+
+  onNewGame(): void {
+    this.guessInput = '';
+    this.game.startNewGame();
+  }
+
+  onSubmit(): void {
+    const accepted = this.game.makeGuess(this.guessInput);
+    if (accepted) {
+      this.guessInput = '';
+    }
+  }
+
+  onSurrender(): void {
+    this.game.surrender();
+  }
 }
